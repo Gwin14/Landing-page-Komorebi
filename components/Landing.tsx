@@ -71,10 +71,10 @@ export default function Landing() {
           <a href="#experiencia" onClick={() => setMenuOpen(false)}>{t("A experiência")} </a>
           <a href="#cores" onClick={() => setMenuOpen(false)}>{t("Suas cores")} </a>
           <a href="#recursos" onClick={() => setMenuOpen(false)}>{t("Os detalhes")} </a>
-          <Link href={path("/lista-de-espera")} onClick={() => setMenuOpen(false)}>{t("Lista de espera")}</Link>
+          <Link href={path("/beta")} onClick={() => setMenuOpen(false)}>{t("Beta para iPhone")}</Link>
           <Link href={path("/docs")} onClick={() => setMenuOpen(false)}>{t("Documentação")} </Link>
         </nav>
-        <Link className="header-cta" href={path("/lista-de-espera")}>{t("Lista de espera · iPhone")} <ArrowUpRight size={17} />
+        <Link className="header-cta" href={path("/beta")}>{t("Beta · iPhone")} <ArrowUpRight size={17} />
         </Link>
         <LanguageSwitcher />
         <button
@@ -273,8 +273,8 @@ export default function Landing() {
           <h2>{t("Saia. Olhe.")} <br />
             <em>{t("Fotografe.")}</em>
           </h2>
-          <p>{t("O Komorebi está em desenvolvimento.")} <br />{t("Entre na lista de espera para iPhone.")} </p>
-          <Link className="button button-orange" href={path("/lista-de-espera")}>{t("Entrar na lista de espera")} <ArrowUpRight size={20} />
+          <p>{t("O Komorebi está em desenvolvimento.")} <br />{t("Teste a versão beta no iPhone pelo TestFlight.")} </p>
+          <Link className="button button-orange" href={path("/beta")}>{t("Entrar no beta")} <ArrowUpRight size={20} />
           </Link>
         </section>
       </main>
@@ -292,7 +292,7 @@ export default function Landing() {
           >
             Instagram <MoveUpRight size={14} />
           </a>
-          <Link href={path("/lista-de-espera")}>{t("Lista de espera · iPhone")}</Link>
+          <Link href={path("/beta")}>{t("Beta · iPhone")}</Link>
           <Link href={path("/docs")}>{t("Documentação")}</Link>
           <Link href={path("/politica-de-privacidade")}>{t("Privacidade")}</Link>
           <Link href={path("/termos-de-uso")}>{t("Termos")}</Link>

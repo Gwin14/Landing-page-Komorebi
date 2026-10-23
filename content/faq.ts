@@ -16,6 +16,6 @@ export const questions = [
   ],
   [
     "Onde posso baixar o app?",
-    "O Komorebi está em desenvolvimento ativo. A lista de espera é para iPhone: cadastre seu e-mail para receber o convite futuramente. O e-mail será usado somente para esse convite.",
+    "O Komorebi está em desenvolvimento ativo. O beta para iPhone está aberto pelo TestFlight: instale o app da Apple e entre pelo convite público na página do beta.",
   ],
 ] as const;

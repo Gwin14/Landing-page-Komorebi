@@ -9,12 +9,12 @@ export const privacySections: LegalSection[] = [
     ],
   },
   {
-    id: "lista-de-espera",
-    title: "Lista de espera para iPhone",
+    id: "beta",
+    title: "Beta para iPhone",
     paragraphs: [
-      "Ao cadastrar seu e-mail na lista de espera do site, você autoriza seu uso somente para enviar o convite para o Komorebi no iPhone futuramente. O cadastro solicita apenas o e-mail, armazenado como título de uma página na base privada de lista de espera do Notion. Ele não será usado para newsletter, publicidade ou outras mensagens.",
-      "O envio é processado pelo servidor hospedado na Vercel. O token de integração fica no servidor e não é exposto no formulário. Vercel e Notion podem tratar dados técnicos necessários para hospedar o site e processar a solicitação, conforme suas próprias políticas.",
-      "O e-mail será mantido enquanto necessário para enviar o convite ou até você solicitar sua exclusão pelos canais de contato abaixo. O cadastro não exige uma conta do aplicativo e não anuncia uma data de lançamento.",
+      "O beta do Komorebi para iPhone é distribuído pelo TestFlight, da Apple. O site não coleta e-mails nem outros dados para o beta: o link de convite abre o TestFlight, e a participação segue os termos e a política de privacidade da Apple.",
+      "Durante o teste, a Apple pode compartilhar com o desenvolvedor informações sobre sua participação, como modelo do dispositivo, versão do sistema, registros de falhas e o feedback e as capturas de tela que você enviar pelo TestFlight. Essas informações são usadas somente para corrigir e melhorar o app.",
+      "A antiga lista de espera do site foi encerrada e não recebe novos cadastros. Os e-mails cadastrados antes do encerramento permanecem na base privada do Notion e só podem ser usados para enviar o convite para o beta, nunca para newsletter, publicidade ou outras mensagens. Eles são mantidos até o envio do convite ou até você solicitar a exclusão pelos canais de contato abaixo.",
     ],
   },
   {
@@ -64,7 +64,7 @@ export const privacySections: LegalSection[] = [
       "BigDataCloud recebe latitude e longitude aproximadas para geocodificação reversa.",
       "Leaflet, OpenStreetMap e unpkg carregam scripts, estilos e mapas centrados nas coordenadas da foto.",
       "O gerador de EXIF Frame pode receber ou processar a imagem e metadados em WebView.",
-      "Notion recebe as informações enviadas voluntariamente no formulário de feedback e os e-mails cadastrados na lista de espera do site.",
+      "Notion recebe as informações enviadas voluntariamente no formulário de feedback e guarda os e-mails cadastrados na antiga lista de espera do site.",
       "Quando os diagnósticos estão ativados, Sentry recebe mensagens de erro, rastros de execução, versão do app e informações técnicas do dispositivo e das operações afetadas. O app não configura envio de fotos, RAW, LUTs ou GPS ao Sentry.",
       "Links externos passam a seguir as políticas do serviço acessado.",
     ],

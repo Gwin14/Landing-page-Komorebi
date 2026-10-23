@@ -62,8 +62,8 @@ test("redirect uses saved choice first, retains query strings and respects expli
 test("localized paths retain anchors and queries without prefixing assets or APIs", () => {
   assert.equal(localizedPath("/", "en"), "/en");
   assert.equal(localizedPath("/pt/docs/camera?mode=raw#lentes-zoom-foco", "en"), "/en/docs/camera?mode=raw#lentes-zoom-foco");
-  assert.equal(localizedPath("/politica-de-privacidade#lista-de-espera", "pt"), "/pt/politica-de-privacidade#lista-de-espera");
-  for (const path of ["#cores", "/api/lista-espera", "/images/forest.jpg", "/luts/guarana.cube", "/models/iphone.glb", "https://example.com", "//example.com"]) assert.equal(localizedPath(path, "en"), path);
+  assert.equal(localizedPath("/politica-de-privacidade#beta", "pt"), "/pt/politica-de-privacidade#beta");
+  for (const path of ["#cores", "/images/forest.jpg", "/luts/guarana.cube", "/models/iphone.glb", "https://example.com", "//example.com"]) assert.equal(localizedPath(path, "en"), path);
   for (const from of locales) for (const to of locales) assert.equal(localizedPath(`/${from}/docs/camera?mode=raw#lentes-zoom-foco`, to), `/${to}/docs/camera?mode=raw#lentes-zoom-foco`);
 });
 
@@ -169,7 +169,7 @@ test("client dictionaries cover interface strings and keep guide bodies on the s
   assert.equal(messages["Gire para explorar"], "Rotate to explore");
   assert.equal(messages[docsPages[0].sections[0].paragraphs[0]], undefined);
   assert.deepEqual(getUiMessages("pt"), {});
-  for (const name of ["Landing", "ColorLab", "PhoneScene", "WaitlistForm", "LanguageSwitcher", "docs/DocsHeader", "docs/DocsSearch", "docs/ThemeToggle"]) {
+  for (const name of ["Landing", "ColorLab", "PhoneScene", "LanguageSwitcher", "docs/DocsHeader", "docs/DocsSearch", "docs/ThemeToggle"]) {
     const source = ts.createSourceFile(name + ".tsx", await read(`components/${name}.tsx`), ts.ScriptTarget.Latest, true);
     function visit(node) {
       if (ts.isCallExpression(node) && node.expression.getText(source) === "t" && ts.isStringLiteral(node.arguments[0])) {
