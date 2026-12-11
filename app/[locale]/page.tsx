@@ -41,10 +41,12 @@ const jsonLd = {
       featureList: [
         "Controles manuais de câmera",
         "Captura RAW e ProRAW em aparelhos compatíveis",
-        "Oito LUTs incluídos e importação de arquivos .cube",
+        "18 LUTs incluídos e importação de arquivos .cube",
+        "Grão, halation e bloom",
         "Live Photo e modo retrato em iPhones compatíveis",
         "Galeria integrada com dados EXIF",
         "Armazenamento local de fotos e preferências",
+        "Komorebi Pro opcional, com fotos grátis em cada recurso",
       ],
       inLanguage: "pt-BR",
     },

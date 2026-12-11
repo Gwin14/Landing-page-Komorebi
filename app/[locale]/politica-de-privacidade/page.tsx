@@ -16,7 +16,7 @@ export default async function PrivacyPage({ params }: LocaleRouteProps) {
     <LegalPage
       locale={locale}
       title={t("Política de Privacidade")}
-      updated={t("23 de outubro de 2026")}
+      updated={t("10 de dezembro de 2026")}
       sections={privacySections}
     />
   );

@@ -28,6 +28,7 @@ export const privacySections: LegalSection[] = [
       "LUTs personalizados e a geração experimental de profundidade são locais. O modelo de profundidade vem no app, inclusive para Live Photos elegíveis.",
       "Aplicar profundidade na original mantém arquivos de recuperação privados. Desinstalar o app remove esses backups; criar uma cópia preserva a foto de origem na biblioteca.",
       "Autor, direitos autorais, classificação e palavras-chave podem ser gravados nos metadados das imagens. Trabalhos HEIF+ pendentes conservam fontes temporárias no aparelho até conclusão ou descarte.",
+      "Uso do Komorebi Pro: quantas fotos ou usos grátis de cada recurso Pro já foram usados. A contagem fica no Keychain do aparelho, não é enviada a servidores e permanece ao reinstalar o app no mesmo aparelho.",
     ],
   },
   {
@@ -58,6 +59,7 @@ export const privacySections: LegalSection[] = [
     paragraphs: [
       "O compartilhamento de uso e diagnósticos começa ativado e pode ser desativado no onboarding beta ou em Configurações → Sobre e suporte → Compartilhar uso e diagnósticos. A preferência fica no dispositivo e controla PostHog e Sentry. Ao desligar, novos envios são bloqueados e eventos de uso pendentes são descartados; os serviços não iniciam nas próximas aberturas. Requisições já iniciadas podem terminar e dados já enviados não são apagados.",
       "Esses provedores têm políticas próprias, inclusive para dados técnicos de rede. A retenção dos dados enviados ao Sentry e ao PostHog segue as políticas de cada serviço.",
+      "As compras do Komorebi Pro são feitas pela App Store ou pelo Google Play. O RevenueCat verifica recibos, confirma se a assinatura está ativa e restaura compras. Ele recebe um identificador anônimo criado pelo SDK, sem nome ou e-mail, e os dados de compra fornecidos pela loja. Dados de pagamento, como cartão, são tratados apenas pela Apple ou pelo Google. Por ser necessário para liberar o que você comprou, o RevenueCat não depende da opção Compartilhar uso e diagnósticos. Os registros de compra seguem a retenção do RevenueCat e das lojas.",
     ],
     items: [
       "Open-Meteo recebe latitude e longitude aproximadas para dados meteorológicos.",
@@ -66,6 +68,7 @@ export const privacySections: LegalSection[] = [
       "O gerador de EXIF Frame pode receber ou processar a imagem e metadados em WebView.",
       "Notion recebe as informações enviadas voluntariamente no formulário de feedback e guarda os e-mails cadastrados na antiga lista de espera do site.",
       "Quando os diagnósticos estão ativados, Sentry recebe mensagens de erro, rastros de execução, versão do app e informações técnicas do dispositivo e das operações afetadas. O app não configura envio de fotos, RAW, LUTs ou GPS ao Sentry.",
+      "RevenueCat recebe um identificador anônimo, recibos e histórico de compras da loja, produtos e preços exibidos, país da loja, versão do app e informações técnicas do dispositivo para processar e verificar compras do Komorebi Pro.",
       "Links externos passam a seguir as políticas do serviço acessado.",
     ],
   },
@@ -90,6 +93,7 @@ export const privacySections: LegalSection[] = [
       "Revogar permissões.",
       "Não usar serviços externos como mapa, feedback ou EXIF Frame.",
       "Desativar o compartilhamento de uso e diagnósticos; dúvidas ou pedidos sobre dados já enviados podem ser encaminhados pelos canais de contato.",
+      "Pedir acesso ou exclusão de registros de compra pelos canais de contato.",
     ],
   },
   {
@@ -174,9 +178,26 @@ export const termsSections: LegalSection[] = [
     ],
   },
   {
+    id: "komorebi-pro",
+    title: "Komorebi Pro",
+    paragraphs: [
+      "O Komorebi pode ser usado gratuitamente. O Komorebi Pro é uma compra opcional dentro do app que libera RAW/ProRAW, HEIF+, Image Stacking, Focus Bracketing, controles manuais, LUTs .cube importados e geração de profundidade em fotos da galeria, além de outros recursos indicados no app como Pro.",
+    ],
+    items: [
+      "Uso gratuito: cada recurso Pro pode ser experimentado em até 5 fotos ou usos. A contagem fica no aparelho e não passa para outros dispositivos. Desativar um recurso ou reverter uma edição de profundidade nunca exige compra.",
+      "Planos: assinatura mensal, assinatura anual ou compra vitalícia, com pagamento único. Os preços aparecem no app antes da compra, na moeda da sua loja, e podem variar por país e mudar com o tempo.",
+      "Pagamento e renovação: a compra é cobrada na sua conta da App Store ou do Google Play ao ser confirmada. Assinaturas renovam automaticamente pelo mesmo período e preço, salvo cancelamento com pelo menos 24 horas de antecedência do fim do período atual.",
+      "Teste grátis: quando oferecido, vale para novos assinantes elegíveis do plano indicado. Ao fim do teste, a assinatura é cobrada, salvo cancelamento com pelo menos 24 horas de antecedência. A parte não usada do teste é perdida ao comprar outro plano.",
+      "Cancelamento: gerencie ou cancele nos ajustes da sua conta da loja ou em Configurações → Komorebi Pro. O acesso continua até o fim do período pago. Desinstalar o app não cancela a assinatura.",
+      "Reembolsos: pagamentos e reembolsos são processados pela Apple ou pelo Google, conforme as políticas de cada loja, sem prejuízo dos direitos garantidos pelo Código de Defesa do Consumidor.",
+      "Restaurar compras: compras feitas com a mesma conta da loja podem ser restauradas em outro aparelho. A compra vitalícia vale enquanto o Komorebi for oferecido na loja e fica vinculada a essa conta.",
+      "Mudanças: recursos Pro podem ser adicionados, alterados ou removidos em atualizações. Mudanças de preço de assinaturas seguem as regras da loja.",
+    ],
+  },
+  {
     title: "Serviços de terceiros",
     paragraphs: [
-      "Open-Meteo, BigDataCloud, Leaflet, OpenStreetMap, unpkg, o gerador de EXIF Frame, Notion, Sentry, PostHog e links externos têm seus próprios termos e políticas. A equipe Komorebi não controla sua disponibilidade ou práticas.",
+      "Open-Meteo, BigDataCloud, Leaflet, OpenStreetMap, unpkg, o gerador de EXIF Frame, Notion, RevenueCat, Sentry, PostHog e links externos têm seus próprios termos e políticas. A equipe Komorebi não controla sua disponibilidade ou práticas.",
     ],
   },
   {

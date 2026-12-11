@@ -40,14 +40,14 @@ A textura ocupa a tela frontal do modelo 3D. A imagem provisória é uma interfa
 - Botão de pausa e suporte a `prefers-reduced-motion`.
 - A cena deixa de renderizar quando está fora da tela ou a aba está oculta.
 - Fallback com o mockup original do app quando WebGL não está disponível.
-- Comparação antes/depois com slider acessível e os oito arquivos `.cube` reais do app.
+- Comparação antes/depois com slider acessível e os 18 arquivos `.cube` reais do app, separados nas coleções Visuais Komorebi e Padrão.
 - LUTs com interpolação trilinear e cache por seleção. A prévia usa o gerenciamento de cor do navegador; pode diferir do pipeline nativo e da tela do aparelho.
 - FAQ com elementos nativos `details` e `summary`; navegação responsiva.
 
 ## Recursos e procedência
 
 - `public/models/iphone.glb`: convertido do FBX fornecido em `iphone-17-pro-max/source/iPhone 16 Pro Max(Post).fbx`. O nome do FBX indica iPhone 16 Pro Max; a pasta e a textura indicam iPhone 17. Foi preservada a geometria fornecida, com correção de orientação e materiais. A titularidade/licença do modelo não veio acompanhada dos arquivos.
-- `public/luts/`: cópias dos oito LUTs de `Komorebi/assets/luts/`.
+- `public/luts/`: cópias dos 18 LUTs de `Komorebi/assets/luts/komorebi/` (10) e `Komorebi/assets/luts/padrao/` (8). Nomes e coleções ficam em `lib/site.ts`; os nomes da coleção Padrão seguem as traduções do app.
 - `public/images/app-preview.png`: mockup já existente no projeto Komorebi.
 - `public/images/forest.jpg`: Lucas van Oort, “Dark mystical forest”, Unsplash. https://unsplash.com/photos/green-trees-with-sun-rays-kfVwI-kShCw — Unsplash License.
 - Ícones: Lucide. Tipografia: DM Sans e Manrope, Google Fonts.
@@ -56,7 +56,7 @@ Os recursos e requisitos de hardware foram conferidos no código e na documenta�
 
 ## Documentação pública
 
-Os 13 guias ficam em `content/docs-pages.ts`. A navegação, os grupos e as palavras-chave da busca ficam em `lib/docs-navigation.ts`. Cada guia traz instruções e limites de uso, sem referências a arquivos internos ou commits. A revisão de 16 de outubro de 2026 usa o Komorebi `3936ee8` e inclui megapixels por formato, Focus peaking, Rastros de luz, tour inicial, widgets e atalhos, seis idiomas no app, Estilos Fotográficos na galeria e a preferência conjunta de PostHog/Sentry. Os guias e traduções apresentam somente as opções disponíveis na interface atual. Páginas, busca e sitemap são gerados a partir desse conteúdo.
+Os 14 guias ficam em `content/docs-pages.ts`. A navegação, os grupos e as palavras-chave da busca ficam em `lib/docs-navigation.ts`. Cada guia traz instruções e limites de uso, sem referências a arquivos internos ou commits. A revisão de 11 de dezembro de 2026 usa o Komorebi `a3bb299` e inclui o Komorebi Pro (5 fotos grátis por recurso, planos e restauração), as coleções de LUTs Padrão e Visuais Komorebi, o efeito bloom, efeitos reversíveis no Fotos, Revelar RAW pela galeria, a integração com o Hikari e a reorganização das Configurações. Os recursos inteligentes continuam ocultos no app e fora do site. Os guias e traduções apresentam somente as opções disponíveis na interface atual. Páginas, busca e sitemap são gerados a partir desse conteúdo.
 
 A sidebar permite recolher cada seção e abre a seção da página atual. No celular, o menu também agrupa as páginas em seções recolhíveis e tem rolagem própria. O header da landing page permanece visível durante a rolagem.
 
@@ -74,6 +74,10 @@ Use `KOMOREBI_REPOSITORY=/caminho/do/app npm run check:komorebi-drift` se o app 
 ## Beta para iPhone
 
 `/beta` explica como instalar o TestFlight e leva ao convite público do beta (`TESTFLIGHT_URL` em `lib/site.ts`). O site não coleta e-mails. Links antigos para `/lista-de-espera` redirecionam para `/beta` (`next.config.ts`).
+
+## Komorebi Pro
+
+A home tem uma seção sobre o Komorebi Pro (`proFeatures` em `components/Landing.tsx`), e o guia `/docs/komorebi-pro` detalha fotos grátis, planos e restauração. O site não exibe preços: eles variam por país e vêm da loja. Ao mudar a lista de recursos Pro no app (`PRO_FEATURES` em `app/utils/revenueCat.js`), atualize a home, o guia, a FAQ e os Termos de Uso.
 
 ## Idiomas
 

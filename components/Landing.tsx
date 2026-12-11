@@ -18,6 +18,7 @@ import {
   X,
   Menu,
   Focus,
+  Sparkles,
 } from "lucide-react";
 import { questions } from "@/content/faq";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -35,6 +36,15 @@ function SceneLoading() {
     </div>
   );
 }
+const proFeatures = [
+  ["RAW e ProRAW", "Em iPhones compatíveis"],
+  ["HEIF+", "Revelação do DNG no aparelho"],
+  ["Controles manuais", "ISO, obturador e balanço de branco"],
+  ["Image Stacking", "Rastros de luz, Motion Blur e Dupla exposição"],
+  ["Focus Bracketing", "Vários planos de foco em uma foto"],
+  ["Seus LUTs .cube", "Importar é livre; fotografar com eles é Pro"],
+  ["Profundidade na galeria", "Gerada no próprio iPhone"],
+] as const;
 export default function Landing() {
   const { t, path } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -118,7 +128,7 @@ export default function Landing() {
             <a href="#manifesto">
               <ArrowDown size={17} /> {t("CONTINUE EXPLORANDO")} </a>
             <span>{t("LUZ. COR. INTENÇÃO.")}</span>
-            <span className="frame-count">01 — 05</span>
+            <span className="frame-count">01 — 06</span>
           </div>
         </section>
         <div className="feature-strip">
@@ -128,7 +138,7 @@ export default function Landing() {
             <ScanLine size={18} /> RAW / ProRAW
           </span>
           <span>
-            <Aperture size={18} /> {t("8 LUTs incluídos")} </span>
+            <Aperture size={18} /> {t("18 LUTs incluídos")} </span>
           <span>
             <Layers size={18} /> Live Photo
           </span>
@@ -160,7 +170,7 @@ export default function Landing() {
                 <em>{t("Outro sentimento.")}</em>
               </h2>
             </div>
-            <p>{t("Oito LUTs para descobrir novas atmosferas.")} <br />{t("Ou importe o seu .cube e leve sua")} <br className="desktop-break" /> {t("assinatura para cada foto.")} </p>
+            <p>{t("Dezoito LUTs, em duas coleções, para descobrir novas atmosferas.")} <br />{t("Ou importe o seu .cube e leve sua")} <br className="desktop-break" /> {t("assinatura para cada foto.")} </p>
           </div>
           <ColorLab />
         </section>
@@ -245,9 +255,34 @@ export default function Landing() {
           </div>
           <span className="photo-credit">{t("Foto: Lucas van Oort / Unsplash")}</span>
         </section>
+        <section className="pro-section section-pad" id="pro">
+          <div className="section-heading" data-reveal>
+            <div>
+              <div className="eyebrow">{t("04 / KOMOREBI PRO")}</div>
+              <h2>{t("Grátis para fotografar.")} <br />
+                <em>{t("Pro para ir além.")}</em>
+              </h2>
+            </div>
+            <p>{t("Use o Komorebi sem pagar nada. Quando quiser mais controle,")} <br className="desktop-break" /> {t("experimente cada recurso Pro em 5 fotos antes de decidir.")} </p>
+          </div>
+          <ul className="pro-list" data-reveal>
+            {proFeatures.map(([title, detail]) => (
+              <li key={title}>
+                <Sparkles size={16} aria-hidden="true" />
+                <span>{t(title)}</span>
+                <small>{t(detail)}</small>
+              </li>
+            ))}
+          </ul>
+          <div className="pro-footer" data-reveal>
+            <span>{t("MENSAL, ANUAL OU VITALÍCIO · PREÇOS NA MOEDA DA SUA LOJA")}</span>
+            <Link href={path("/docs/komorebi-pro")}>{t("Como funciona o Komorebi Pro")} <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </section>
         <section className="faq-section section-pad">
           <div data-reveal>
-            <div className="eyebrow">{t("04 / ANTES DO PRIMEIRO CLIQUE")}</div>
+            <div className="eyebrow">{t("05 / ANTES DO PRIMEIRO CLIQUE")}</div>
             <h2>{t("Vamos aos")} <br />
               <em>{t("detalhes.")}</em>
             </h2>
@@ -268,7 +303,7 @@ export default function Landing() {
           </div>
         </section>
         <section className="final-cta section-pad" id="projeto" data-reveal>
-          <div className="eyebrow">{t("05 / O PRÓXIMO INSTANTE É SEU")}</div>
+          <div className="eyebrow">{t("06 / O PRÓXIMO INSTANTE É SEU")}</div>
           <BrandIcon className="cta-logo" size={57} />
           <h2>{t("Saia. Olhe.")} <br />
             <em>{t("Fotografe.")}</em>
