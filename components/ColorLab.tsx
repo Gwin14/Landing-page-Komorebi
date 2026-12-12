@@ -3,11 +3,12 @@ import { useI18n } from "@/components/LocaleProvider";
 import { useEffect, useRef, useState } from "react";
 import NextImage from "next/image";
 import { ArrowLeftRight, ArrowUpRight } from "lucide-react";
-import { filters } from "@/lib/site";
+import { filters, lutCollections, originalFilter, type LutCollection } from "@/lib/site";
 import { applyLut, parseCube } from "@/lib/lut";
 export default function ColorLab() {
   const { t } = useI18n();
   const [active, setActive] = useState("guarana");
+  const [collection, setCollection] = useState<LutCollection>("komorebi");
   const [split, setSplit] = useState(48);
   const [status, setStatus] = useState("Preparando a prévia…");
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -69,7 +70,16 @@ export default function ColorLab() {
       abort.abort();
     };
   }, [active]);
-  const filter = filters.find((f) => f.id === active)!;
+  const filter = filters.find((f) => f.id === active) ?? originalFilter;
+  const filterName = (f: { name: string; translateName?: boolean }) =>
+    f.translateName ? t(f.name) : f.name;
+  const name = filterName(filter);
+  const visible = [originalFilter, ...filters.filter((f) => f.collection === collection)];
+  const chooseCollection = (id: LutCollection) => {
+    if (id === collection) return;
+    setCollection(id);
+    if (active !== "original") setActive(filters.find((f) => f.collection === id)!.id);
+  };
   return (
     <div className="color-lab" data-reveal>
       <div className="compare-image">
@@ -90,11 +100,11 @@ export default function ColorLab() {
           height={640}
           ref={canvas}
           style={{ clipPath: `inset(0 0 0 ${split}%)` }}
-          aria-label={t("Fotografia com o LUT {name}").replace("{name}", filter.name)}
+          aria-label={t("Fotografia com o LUT {name}").replace("{name}", name)}
         />
         <span className="image-label original-label">ORIGINAL</span>
         <span className="image-label filtered-label">
-          {filter.name.toUpperCase()}
+          {name.toLocaleUpperCase()}
         </span>
         <div className="compare-divider" style={{ left: `${split}%` }}>
           <span>
@@ -108,7 +118,7 @@ export default function ColorLab() {
           value={split}
           onChange={(e) => setSplit(Number(e.target.value))}
           aria-label={t("Comparar foto original e foto com LUT")}
-          aria-valuetext={t("{original}% original, {filtered}% com {name}").replace("{original}", String(split)).replace("{filtered}", String(100 - split)).replace("{name}", filter.name)}
+          aria-valuetext={t("{original}% original, {filtered}% com {name}").replace("{original}", String(split)).replace("{filtered}", String(100 - split)).replace("{name}", name)}
         />
         <div className="compare-caption">
           <span>{t("ARRASTE PARA SENTIR A DIFERENÇA")}</span>
@@ -118,8 +128,21 @@ export default function ColorLab() {
           {t(status)}
         </div>
       </div>
+      <div className="lut-collections" role="group" aria-label={t("Coleção de LUTs")}>
+        {lutCollections.map((c) => (
+          <button
+            key={c.id}
+            aria-pressed={collection === c.id}
+            className={collection === c.id ? "lut-collection is-active" : "lut-collection"}
+            onClick={() => chooseCollection(c.id)}
+          >
+            {t(c.name)}
+            <small>{filters.filter((f) => f.collection === c.id).length}</small>
+          </button>
+        ))}
+      </div>
       <div className="filter-options" role="group" aria-label={t("Escolha um LUT")}>
-        {filters.map((f) => (
+        {visible.map((f) => (
           <button
             key={f.id}
             aria-pressed={active === f.id}
@@ -127,7 +150,7 @@ export default function ColorLab() {
             onClick={() => setActive(f.id)}
           >
             <span style={{ background: f.color }} />
-            {f.name}
+            {filterName(f)}
           </button>
         ))}
       </div>

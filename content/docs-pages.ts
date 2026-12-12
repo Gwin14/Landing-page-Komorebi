@@ -98,6 +98,80 @@ export const docsPages: DocsPage[] = [
     ],
   },
   {
+    slug: "komorebi-pro",
+    title: "Komorebi Pro",
+    description:
+      "Veja o que é gratuito, experimente os recursos Pro e gerencie sua compra.",
+    platform: "Varia por recurso",
+    status: "conditional",
+    prerequisites: [
+      "Conta da App Store ou do Google Play para comprar",
+      "Recursos Pro continuam sujeitos ao suporte do aparelho e da plataforma",
+    ],
+    sections: [
+      {
+        id: "gratuito-e-pro",
+        title: "Gratuito e Pro",
+        badge: "Novo",
+        paragraphs: [
+          "O Komorebi pode ser usado gratuitamente. Captura, LUTs incluídos, grão, halation, bloom, galeria, projetos e as demais funções não exigem compra. O Komorebi Pro é uma compra opcional que libera os recursos marcados com o selo PRO:",
+        ],
+        items: [
+          "RAW Bayer e ProRAW.",
+          "HEIF+.",
+          "Image Stacking: Rastros de luz, Motion Blur e Dupla exposição.",
+          "Focus Bracketing.",
+          "Controles manuais: fotos tiradas com o painel Controles manuais ativado.",
+          "Fotos com LUTs .cube importados. Importar é livre; os LUTs incluídos continuam gratuitos.",
+          "Profundidade na galeria: cada cópia ou aplicação de profundidade concluída.",
+          "Vários desses recursos existem apenas no iOS e em aparelhos compatíveis. Comprar o Pro não acrescenta suporte que a lente ou o sistema não oferecem.",
+        ],
+      },
+      {
+        id: "fotos-gratis",
+        title: "Experimente antes de comprar",
+        paragraphs: [
+          "Cada recurso Pro libera 5 fotos grátis. Na profundidade, contam as cópias ou aplicações concluídas; cancelar não consome o uso. Uma foto que usa mais de um recurso, como RAW com Controles manuais, conta para cada um deles. Depois de cada foto, a TopBar mostra quantas fotos grátis restam.",
+        ],
+        items: [
+          "O obturador nunca é bloqueado. Sem fotos grátis, ativar um recurso Pro abre a tela do Komorebi Pro; sem compra, o recurso continua desligado.",
+          "Ao salvar a última foto grátis de um recurso, a tela do Komorebi Pro aparece. Se você fechá-la sem comprar, o recurso é desligado.",
+          "Desativar um recurso ou reverter uma edição de profundidade nunca exige compra.",
+          "A contagem fica no Keychain do aparelho, sem envio a servidores. Ela continua ao reinstalar o app no mesmo aparelho e não passa para outros dispositivos.",
+        ],
+      },
+      {
+        id: "planos",
+        title: "Planos",
+        paragraphs: [
+          "Escolha assinatura mensal, assinatura anual ou compra vitalícia, com pagamento único. Os preços aparecem no app antes da compra, na moeda da sua loja, e podem variar por país.",
+        ],
+        items: [
+          "Quando oferecido, o plano anual começa com um teste grátis para novos assinantes elegíveis. Ao fim do teste, a assinatura é cobrada, salvo cancelamento com pelo menos 24 horas de antecedência.",
+          "Assinaturas renovam automaticamente pelo mesmo período. Cancelar interrompe as próximas renovações; o acesso continua até o fim do período pago.",
+          "Pagamentos e reembolsos são processados pela Apple ou pelo Google, conforme as políticas de cada loja.",
+          "No beta pelo TestFlight, as compras usam o ambiente de testes da Apple: não são cobradas e não passam para a versão da App Store.",
+        ],
+      },
+      {
+        id: "gerenciar",
+        title: "Restaure ou gerencie a compra",
+        paragraphs: [
+          "No início de Configurações, a seção Komorebi Pro oferece Assinar o Komorebi Pro e Restaurar compras. Restaurar recupera uma compra feita com a mesma conta da loja, inclusive em outro aparelho. Para assinantes, Gerenciar assinatura mostra o plano, a renovação e as opções de cancelamento.",
+          "Também é possível cancelar nos ajustes da conta da App Store ou do Google Play. Desinstalar o app não cancela a assinatura. Se a seção não aparecer, a versão instalada não oferece compras.",
+        ],
+      },
+      {
+        id: "compras-e-privacidade",
+        title: "Compras e privacidade",
+        paragraphs: [
+          "As compras são verificadas pelo RevenueCat, que recebe um identificador anônimo criado pelo app e os dados de compra fornecidos pela loja, sem nome ou e-mail. Dados de pagamento, como cartão, ficam com a Apple ou o Google. Por ser necessária para liberar o que você comprou, essa verificação não depende de Compartilhar uso e diagnósticos.",
+        ],
+        links: [{ href: "/docs/configuracoes#pro", label: "Komorebi Pro nas Configurações" }],
+      },
+    ],
+  },
+  {
     slug: "camera",
     title: "Câmera e captura",
     description:
@@ -129,13 +203,15 @@ export const docsPages: DocsPage[] = [
           "Um destaque visual indica controles ativos.",
           "Toque no preview para escolher o ponto de foco em aparelhos compatíveis.",
           "A miniatura no canto inferior abre o projeto ou álbum ativo.",
+          "O selo PRO identifica recursos do Komorebi Pro. Enquanto houver fotos grátis, a TopBar avisa quantas restam.",
         ],
+        links: [{ href: "/docs/komorebi-pro", label: "Como funciona o Komorebi Pro" }],
       },
       {
         id: "tire-uma-foto",
         title: "Tire uma foto",
         paragraphs: [
-          "Enquadre a cena e toque no obturador. O app processa a captura em segundo plano, aplica os efeitos selecionados e salva o resultado no álbum Komorebi ou no projeto ativo.",
+          "Enquadre a cena e toque no obturador. O app processa a captura em segundo plano, aplica os efeitos selecionados e salva o resultado no álbum Komorebi ou no projeto ativo. No iOS, os efeitos ficam como uma edição reversível no Fotos na maioria dos modos.",
         ],
         items: [
           "A animação na miniatura indica que ainda há fotos na fila de processamento.",
@@ -187,6 +263,7 @@ export const docsPages: DocsPage[] = [
           "O preview pode diferir da imagem processada e salva.",
           "A validação confiável exige aparelho físico.",
           "A documentação não afirma que ajustes públicos desativam algoritmos proprietários do sistema.",
+          "Fotos tiradas com Controles manuais ativado são um recurso do Komorebi Pro, com 5 fotos grátis. A régua de exposição fora desse modo continua livre.",
         ],
       },
       {
@@ -209,6 +286,7 @@ export const docsPages: DocsPage[] = [
           "RAW Bayer exige lente física sem zoom digital ou recorte. O modo é desligado se esse requisito deixar de ser atendido; ProRAW segue as capacidades da câmera.",
           "RAW e ProRAW não podem ser combinados com Live Photo ou Retrato.",
           "O DNG preserva a área do sensor; a foto processada do par respeita a proporção selecionada. Em Megapixels, escolha a resolução RAW desejada entre 12, 24 e 48 MP; a lente e o modo podem entregar menos pixels.",
+          "Recurso do Komorebi Pro, com 5 fotos grátis para experimentar.",
         ],
       },
       {
@@ -281,7 +359,7 @@ export const docsPages: DocsPage[] = [
     slug: "cores-e-efeitos",
     title: "Cores e efeitos",
     description:
-      "Aplique LUTs, grão e halation e escolha se quer guardar uma cópia original.",
+      "Aplique LUTs, grão, halation e bloom, organize as coleções e escolha se quer guardar uma cópia original.",
     platform: "iOS e Android",
     status: "supported",
     prerequisites: [
@@ -302,8 +380,10 @@ export const docsPages: DocsPage[] = [
           },
         ],
         title: "LUTs incluídos",
+        badge: "Novo",
         paragraphs: [
-          "O catálogo inclui Guaraná, Maracujá, Mirtilo, Pitaia, Damasco, Cinema, Ameixa e Banana. O efeito é aplicado no processamento da captura e pode ser registrado nos metadados próprios do Komorebi.",
+          "Abra LUTs na TopBar e escolha a aba Filtros. O app inclui 18 LUTs gratuitos em duas coleções. Padrão traz ajustes clássicos e neutros: Natural, Vívido, Dourado, Brisa, Matte, Cinemático, P&B e Noir. Visuais Komorebi reúne os sabores autorais Guaraná, Maracujá, Mirtilo, Pitaia, Damasco, Ameixa, Banana, Limão, Laranja e Amora.",
+          "O efeito é aplicado no processamento da captura e pode ser registrado nos metadados próprios do Komorebi. Cinema saiu do catálogo.",
         ],
         items: [
           "Escolha Desligado na aba Filtros para não aplicar LUT.",
@@ -311,14 +391,28 @@ export const docsPages: DocsPage[] = [
         ],
       },
       {
+        id: "colecoes",
+        title: "Organize coleções e ordem",
+        badge: "Novo",
+        paragraphs: [
+          "Em Configurações → LUTs, desative a coleção Padrão ou Visuais Komorebi para deixar seus LUTs à frente. Em Ordem dos LUTs, arraste pela alça à direita para definir a sequência mostrada na câmera.",
+        ],
+        items: [
+          "Desligado sempre aparece primeiro na aba Filtros.",
+          "Reativar uma coleção restaura a ordem anterior dos seus LUTs; LUTs novos entram no fim da lista.",
+        ],
+      },
+      {
         id: "importacao",
         title: "Importe um arquivo .cube",
         items: [
-          "Abra Configurações e entre na área de LUTs personalizados.",
-          "Selecione um arquivo .cube que você criou ou tem licença para usar.",
-          "Confirme a importação; o conteúdo fica armazenado localmente.",
-          "Remova o LUT pelas configurações quando não quiser mais mantê-lo.",
+          "Em Configurações → LUTs, toque em Importar LUT.",
+          "Selecione um arquivo .cube que você criou ou tem licença para usar. O LUT entra em Seus LUTs e fica armazenado localmente.",
+          "Toque em Testar para abrir a câmera com o LUT selecionado. O botão de download exporta o arquivo .cube: no iOS, pela folha de compartilhamento; no Android, para uma pasta escolhida.",
+          "Importar é gratuito. Fotos com um LUT importado são um recurso do Komorebi Pro, com 5 fotos grátis.",
+          "Remova o LUT pela mesma tela quando não quiser mais mantê-lo.",
         ],
+        links: [{ href: "/docs/komorebi-pro", label: "Como funciona o Komorebi Pro" }],
       },
       {
         id: "edicao-apple",
@@ -355,15 +449,31 @@ export const docsPages: DocsPage[] = [
             caption: "A intensidade do halation é escolhida separadamente do grão e dos filtros.",
           },
         ],
-        title: "Aplique grão e halation",
+        title: "Aplique grão, halation e bloom",
         badge: "Novo",
         paragraphs: [
-          "Grão e halation foram recalibrados e agora oferecem três intensidades diretas: Suave, Médio e Forte. O grão simula textura fotográfica; o halation cria um halo avermelhado difuso ao redor de altas luzes com contraste local.",
+          "As abas Grão, Halation e Bloom oferecem três intensidades: Suave, Médio e Forte. O grão simula textura fotográfica; o halation cria um halo avermelhado difuso ao redor de altas luzes com contraste local; o bloom espalha um brilho suave ao redor das luzes.",
         ],
         items: [
-          "Escolha Desligado na aba Grão ou Halation para desligar cada efeito.",
-          "LUT, grão e halation podem ser combinados no mesmo processamento.",
-          "Ative a cópia original para salvar também uma versão sem LUT e efeitos quando o fluxo permitir.",
+          "Escolha Desligado em cada aba para desligar o efeito.",
+          "LUT, grão, halation e bloom podem ser combinados no mesmo processamento.",
+          "Em Configurações → Prévia de efeitos, escolha quais efeitos aparecem na imagem ao vivo.",
+          "Ative Salvar cópia sem efeitos para guardar também uma versão sem LUT e efeitos quando o fluxo permitir.",
+        ],
+      },
+      {
+        id: "efeitos-reversiveis",
+        title: "Efeitos reversíveis no Fotos",
+        badge: "Novo",
+        paragraphs: [
+          "No iOS, LUT, grão, halation e bloom são salvos como uma edição do Fotos, não gravados no original. A biblioteca mostra a versão com efeitos, e Reverter para o original, no app Fotos, recupera a foto sem eles. O recorte da proporção faz parte do original e não é revertido.",
+        ],
+        items: [
+          "Vale para capturas padrão, Image Stacking e HEIF+ sem par RAW.",
+          "Live Photo, Retrato e HEIF+ com par RAW gravam os efeitos no arquivo; no par, o DNG continua sendo o original. No Android, os efeitos também ficam gravados.",
+          "Com Estilos Fotográficos, o HEIF com estilos é o original e a edição com efeitos é um HEIF ou JPEG comum.",
+          "Se a edição falhar depois do salvamento, a foto fica na biblioteca sem efeitos e o app avisa.",
+          "Salvar cópia sem efeitos continua criando uma cópia separada. A exibição no Fotos, a reversão e o iCloud ainda passam por validação em iPhone.",
         ],
       },
     ],
@@ -411,7 +521,7 @@ export const docsPages: DocsPage[] = [
         title: "Avalie, compartilhe e apague",
         badge: "Novo",
         paragraphs: [
-          "Abra uma foto e toque em Informações para consultar EXIF e localização, organizar projetos, avaliar e compartilhar. Em Criar e editar, expanda Desfoque ou Estilos Fotográficos para ver suas opções; apenas um desses recursos fica expandido por vez.",
+          "Abra uma foto e toque em Informações para consultar EXIF e localização, organizar projetos, avaliar e compartilhar. Em Criar e editar, no iOS, expanda Desfoque, Estilos Fotográficos ou Revelar RAW para ver suas opções; apenas um desses recursos fica expandido por vez.",
           "Na grade, toque em Selecionar ou mantenha uma miniatura pressionada. Marque as fotos para Avaliar, Compartilhar ou Apagar. Trocar de projeto ou sair encerra a seleção.",
         ],
         items: [
@@ -430,6 +540,18 @@ export const docsPages: DocsPage[] = [
           "O gerador abre um serviço externo em WebView. Ao usar esse recurso, a imagem e seus metadados podem ser enviados ou injetados no site para montar a moldura. Não use fotos sensíveis sem revisar os dados exibidos.",
         ],
       },
+      {
+        id: "hikari",
+        title: "Editar no Hikari",
+        badge: "Novo",
+        paragraphs: [
+          "Quando o editor Hikari está instalado no mesmo aparelho, a foto aberta na galeria ganha o botão Editar no Hikari. Depois de cada foto salva, uma miniatura com Editar aparece por alguns segundos sobre a câmera. Sem o Hikari, nada muda.",
+        ],
+        items: [
+          "No iOS, os dois apps compartilham LUTs pelo próprio aparelho, sem servidores: os LUTs do Komorebi ficam disponíveis no Hikari, e os do Hikari aparecem em Seus LUTs.",
+          "O Hikari recebe o LUT e os efeitos usados na captura para começar a edição com o mesmo visual.",
+        ],
+      },
     ],
   },
   {
@@ -438,7 +560,7 @@ export const docsPages: DocsPage[] = [
     description: "Gere profundidade local em fotos elegíveis no iOS e escolha entre original e cópia.",
     platform: "Varia por recurso",
     status: "validate",
-    prerequisites: ["iOS com o módulo nativo instalado", "Fotos com leitura e escrita autorizadas", "JPEG/HEIC elegível sem profundidade existente; RAW não é aceito"],
+    prerequisites: ["iOS com o módulo nativo instalado", "Fotos com leitura e escrita autorizadas", "JPEG/HEIC elegível sem profundidade existente; RAW não é aceito", "Komorebi Pro após 5 usos grátis"],
     sections: [
       {
         id: "gerar",
@@ -457,7 +579,9 @@ export const docsPages: DocsPage[] = [
           "Criar uma cópia salva um novo original com profundidade e conserva a foto de origem. A cópia recebe data, localização, favorito, visibilidade, classificação e álbuns compatíveis.",
           "A cópia permite a alternância de Retrato no visualizador em casos já testados. A compatibilidade mais ampla dos controles do Fotos continua experimental e depende do arquivo, aparelho e iOS.",
           "HEIF com Estilos Fotográficos exige cópia quando a orientação EXIF é diferente de 1 ou quando é Live Photo; a interface impede editar a original nesses casos.",
+          "Cada cópia ou aplicação concluída conta como um uso do Komorebi Pro, com 5 usos grátis. Cancelar não consome o uso, e reverter é sempre livre.",
         ],
+        links: [{ href: "/docs/komorebi-pro", label: "Como funciona o Komorebi Pro" }],
       },
       {
         id: "recuperacao",
@@ -488,6 +612,15 @@ export const docsPages: DocsPage[] = [
         ],
       },
       {
+        id: "pro",
+        title: "Komorebi Pro",
+        badge: "Novo",
+        paragraphs: [
+          "Logo abaixo do card, a seção Komorebi Pro reúne Assinar o Komorebi Pro e Restaurar compras. Para assinantes, Gerenciar assinatura mostra o plano, a renovação ou o acesso vitalício. A seção só aparece quando a versão instalada oferece compras.",
+        ],
+        links: [{ href: "/docs/komorebi-pro", label: "Como funciona o Komorebi Pro" }],
+      },
+      {
         id: "preview",
         images: [
           {
@@ -500,16 +633,24 @@ export const docsPages: DocsPage[] = [
         ],
         title: "Câmera e prévia de efeitos",
         paragraphs: [
-          "Configurações → Câmera reúne as guias e a aparência do viewfinder. Configurações → Prévia de efeitos controla LUT, Halation e Grain na imagem ao vivo; no iOS, também a prévia de Dupla exposição e Stacking. O resultado salvo usa o processamento de alta resolução e pode diferir do preview.",
+          "Configurações → Câmera reúne o Visor e o Estilo retrô. Configurações → Prévia de efeitos controla LUT, Halation, Bloom e Grão na imagem ao vivo; no iOS, Captura em camadas mostra a primeira foto da Dupla exposição e o resultado acumulado de Rastros de luz e Motion Blur. A foto salva usa o processamento de alta resolução e pode diferir do preview.",
         ],
         items: [
           "Estilo retrô: altera a apresentação do viewfinder. Desligado, a interface usa bordas suaves no preview; essa aparência não altera a foto salva.",
           "Grade: adiciona linhas de composição.",
           "Nível: mostra o alinhamento do aparelho.",
-          "Histograma: mostra a distribuição de luminosidade em tempo real quando o pipeline ativo oferece suporte.",
+          "Histograma em tempo real: mostra a distribuição de luminosidade quando o pipeline ativo oferece suporte.",
           "Indicador de altas luzes e Indicador de sombras: sinalizam extremos de exposição no preview do iOS. Focus peaking destaca bordas para ajudar no foco. Esses indicadores não aparecem na foto salva.",
-          "Som do obturador: ativa ou desativa o som próprio do app, sem substituir regras do sistema.",
         ],
+      },
+      {
+        id: "luts",
+        title: "LUTs",
+        badge: "Novo",
+        paragraphs: [
+          "Configurações → LUTs reúne as Coleções do Komorebi, a Ordem dos LUTs e Seus LUTs. Desative Padrão ou Visuais Komorebi, arraste para reordenar e importe, teste, exporte ou remova arquivos .cube.",
+        ],
+        links: [{ href: "/docs/cores-e-efeitos#colecoes", label: "Organize coleções e ordem" }],
       },
       {
         id: "idioma",
@@ -537,12 +678,13 @@ export const docsPages: DocsPage[] = [
         id: "captura-opcoes",
         title: "Captura e metadados",
         items: [
-          "Salvar cópia sem efeitos: mantém uma versão sem LUT, grão ou halation quando aplicável.",
+          "Salvar cópia sem efeitos: mantém uma versão sem LUT, grão, halation ou bloom quando aplicável.",
           "Salvar localização: grava GPS apenas em novas fotos e somente com permissão.",
-          "O formato é escolhido no atalho Formato de arquivo da TopBar. Captura e arquivos reúne Megapixels, cópia sem efeitos, autoria, localização, Estilos Fotográficos e ajustes de Revelação HEIF+ no iOS.",
+          "O formato é escolhido no atalho Formato de arquivo da TopBar. Captura e arquivos reúne Megapixels, Salvar cópia sem efeitos, Estilos Fotográficos e Revelação HEIF+ no iOS, Som do obturador, Salvar localização e Autoria.",
+          "Som do obturador: ativa ou desativa o som próprio do app, sem substituir regras do sistema.",
           "Autoria: grava autor e direitos autorais nas próximas capturas, sem modificar fotos existentes.",
           "Edição no Fotos da Apple (experimental, iOS): aplica Estilos 2/3 à saída HEIF, inclusive Retrato, stacking e HEIF+. Pausa em Live Photo; RAW Bayer e ProRAW aplicam estilos somente ao companion ou derivado processado selecionado, sem modificar o DNG.",
-          "Megapixels: escolha 12, 24 ou 48 MP separadamente para RAW e HEIF/JPEG, respeitando os limites da lente e do modo. LUTs personalizados permite importar e remover arquivos .cube locais.",
+          "Megapixels: escolha 12, 24 ou 48 MP separadamente para RAW e HEIF/JPEG, respeitando os limites da lente e do modo.",
         ],
       },
       {
@@ -604,6 +746,7 @@ export const docsPages: DocsPage[] = [
     prerequisites: [
       "iOS e câmera com os controles manuais anunciados como disponíveis",
       "Aparelho físico; capacidades mudam ao trocar de lente",
+      "Komorebi Pro após 5 fotos grátis com o painel ativado",
     ],
     sections: [
       {
@@ -684,6 +827,7 @@ export const docsPages: DocsPage[] = [
       "Fotos autorizado para salvar",
       "iOS e lente com RAW para DNG ou pares RAW",
       "Android mantém a saída JPEG",
+      "Komorebi Pro para RAW e HEIF+ após 5 fotos grátis em cada um",
     ],
     sections: [
       {
@@ -773,13 +917,14 @@ export const docsPages: DocsPage[] = [
       "iOS com RAW/ProRAW disponível na lente ativa",
       "Live Photo, Retrato e Image Stacking desativados",
       "Espaço para DNG temporário, revelação e salvamento",
+      "Komorebi Pro após 5 fotos grátis",
     ],
     sections: [
       {
         id: "revelacao",
         title: "O que acontece na captura",
         paragraphs: [
-          "HEIF+ captura um DNG e o revela com CIRAWFilter. A imagem processada acompanhante da câmera não é a fonte desse fluxo. O app recorta, aplica LUT, halation e grão e exporta HEIF.",
+          "HEIF+ captura um DNG e o revela com CIRAWFilter. A imagem processada acompanhante da câmera não é a fonte desse fluxo. O app recorta, aplica LUT, halation, bloom e grão e exporta HEIF.",
           "Escolha HEIF+ em Foto processada no controle Formato de arquivo da TopBar. Ajuste a revelação em Configurações → Captura e arquivos → Revelação HEIF+. Se RAW Bayer ou ProRAW também estiver selecionado, esse DNG acompanha o HEIC no mesmo item da biblioteca. Com RAW em Nenhum, o app usa ProRAW quando disponível, ou Bayer como alternativa, somente como fonte temporária da revelação.",
         ],
         links: [
@@ -794,7 +939,7 @@ export const docsPages: DocsPage[] = [
         title: "Controles de revelação",
         paragraphs: [
           "Nitidez, redução de ruído, clareza, equilíbrio de luz, exposição EV, curva global, sombras, temperatura e matiz agem na revelação do arquivo. São diferentes dos controles que determinam a exposição do sensor antes do disparo.",
-          "Automático da Apple preserva a calibração por imagem. O perfil inicial usa valores suaves para nitidez, ruído, clareza e equilíbrio de luz. Não há preview RAW ao vivo: compare os arquivos salvos ao avaliar um ajuste.",
+          "Automático da Apple preserva a calibração por imagem. O perfil inicial é suave, com valores leves de nitidez, redução de ruído e contraste e Equilíbrio de luz em Automático da Apple. Ajustes já salvos são mantidos; Restaurar perfil suave aplica o padrão atual. Não há preview RAW ao vivo: compare os arquivos salvos ao avaliar um ajuste.",
         ],
         items: [
           "Recuperação de altas luzes requer iOS 26 e suporte do arquivo; o módulo verifica cada DNG.",
@@ -807,7 +952,8 @@ export const docsPages: DocsPage[] = [
         title: "Qualidade e cópia sem efeitos",
         paragraphs: [
           "O pipeline tenta HEIF de 10-bit em Display P3, com qualidade de compressão 0,8. Se o encoder falhar, pode tentar 8-bit, exceto em erros de arquivo ou armazenamento. A receita registra a profundidade efetiva. A saída é SDR.",
-          "A cópia sem efeitos mantém a mesma revelação RAW, sem LUT, halation e grão. Ela não é o DNG nem uma versão sem todo o processamento. Grão e detalhes influenciam o tamanho do arquivo.",
+          "A cópia sem efeitos mantém a mesma revelação RAW, sem LUT, halation, bloom e grão. Ela não é o DNG nem uma versão sem todo o processamento. Grão e detalhes influenciam o tamanho do arquivo.",
+          "Sem par RAW, a revelação sem efeitos é salva como original e os efeitos entram como edição reversível no Fotos. Com par RAW, o DNG é o original e os efeitos ficam gravados no HEIC.",
         ],
       },
       {
@@ -824,8 +970,22 @@ export const docsPages: DocsPage[] = [
         ],
       },
       {
+        id: "revelar-raw",
+        title: "Revele um RAW pela galeria",
+        badge: "Novo",
+        paragraphs: [
+          "No iOS, abra uma foto com RAW, toque em Informações e expanda Revelar RAW em Criar e editar. Criar cópia HEIC revela o RAW original com os ajustes atuais de Revelação HEIF+ e salva uma cópia, sem alterar a foto de origem.",
+        ],
+        items: [
+          "A opção aparece somente quando a foto tem um recurso RAW original, inclusive pares JPEG + RAW e HEIC + RAW. A prévia processada nunca é usada como entrada.",
+          "A cópia usa o mesmo processamento do HEIF+: Display P3, SDR e HEIF de 10 bits quando suportado. Mantém a resolução e a proporção do RAW, sem o recorte ou os efeitos atuais da câmera.",
+          "A cópia recebe data, localização, favorito, classificação e álbuns compatíveis, e a galeria passa a mostrá-la.",
+        ],
+      },
+      {
         id: "validacao",
         title: "O que ainda merece atenção",
+        links: [{ href: "/docs/cores-e-efeitos#efeitos-reversiveis", label: "Efeitos reversíveis no Fotos" }],
         paragraphs: [
           "Testes nativos com imagens sintéticas verificam exportação, efeitos, metadados e recuperação. A qualidade de RAW Bayer e ProRAW reais, diferenças dos controles, tempos, memória e interrupções ainda precisam ser conferidos em iPhone físico. A implementação não comprova por si só a qualidade em todas as lentes.",
         ],
@@ -843,6 +1003,7 @@ export const docsPages: DocsPage[] = [
       "iOS e módulo nativo atualizado",
       "Modo anunciado nas capacidades da lente",
       "Apoio ou tripé para sequências longas",
+      "Komorebi Pro após 5 fotos grátis",
     ],
     sections: [
       {
@@ -887,7 +1048,7 @@ export const docsPages: DocsPage[] = [
         id: "resultado",
         title: "Salvamento, efeitos e cancelamento",
         paragraphs: [
-          "A composição pode receber LUT, grão, halation, recorte e organização no projeto. O resultado sai em HEIF ou JPEG.",
+          "A composição pode receber LUT, grão, halation, bloom, recorte e organização no projeto. O resultado sai em HEIF ou JPEG; no iOS, os efeitos ficam como edição reversível no Fotos.",
           "Salvar original sem efeitos preserva a composição antes dos efeitos, não os frames usados para montá-la. RAW, Live Photo, Retrato, flash e controles manuais gerais seguem os bloqueios do modo. Os arquivos intermediários são removidos ao terminar, falhar ou cancelar.",
         ],
         links: [
@@ -918,6 +1079,7 @@ export const docsPages: DocsPage[] = [
       "iOS, Metal e lente física com foco manual e bloqueio de exposição/balanço de branco",
       "Cena parada e aparelho apoiado ou em tripé",
       "Não disponível em câmeras virtuais, Android ou web",
+      "Komorebi Pro após 5 fotos grátis",
     ],
     sections: [
       {
@@ -959,7 +1121,7 @@ export const docsPages: DocsPage[] = [
         id: "saida",
         title: "Resultado e recuperação",
         paragraphs: [
-          "Somente a composição vai à fila de efeitos e salvamento. A cópia sem efeitos também é a composição, sem LUT, grão e halation; as fontes temporárias são apagadas. Metadados registram limites, quantidade e posições de foco confirmadas.",
+          "Somente a composição vai à fila de efeitos e salvamento. A cópia sem efeitos também é a composição, sem LUT, grão, halation e bloom; as fontes temporárias são apagadas. Metadados registram limites, quantidade e posições de foco confirmadas.",
           "Ao concluir ou cancelar, o foco volta à posição do painel. Ao desativar o modo, os controles voltam ao automático. Confira a próxima captura e a limpeza das fontes ao testar interrupções.",
         ],
         links: [

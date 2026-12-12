@@ -20,6 +20,13 @@ export const docsNavigation: DocsNavItem[] = [
     keywords: ["instalação", "onboarding", "permissões", "presets", "profissionais", "criativos", "atalhos", "tour"],
   },
   {
+    slug: "komorebi-pro",
+    title: "Komorebi Pro",
+    summary: "O que é gratuito, fotos grátis em cada recurso Pro, planos e restauração.",
+    group: "Começar",
+    keywords: ["pro", "assinatura", "compra", "vitalício", "anual", "mensal", "teste grátis", "restaurar", "preço", "revenuecat"],
+  },
+  {
     slug: "camera",
     title: "Câmera e captura",
     summary: "Interface, lentes, controles e modos de captura.",
@@ -74,7 +81,7 @@ export const docsNavigation: DocsNavItem[] = [
   {
     slug: "heif-plus",
     title: "HEIF+",
-    summary: "Revele um DNG localmente, ajuste o processamento e acompanhe trabalhos pendentes.",
+    summary: "Revele um DNG localmente, ajuste o processamento, revele RAWs da galeria e acompanhe pendências.",
     group: "Fotografar",
     keywords: [
       "dng",
@@ -82,6 +89,8 @@ export const docsNavigation: DocsNavItem[] = [
       "10-bit",
       "raw 9",
       "pendente",
+      "revelar raw",
+      "cópia heic",
     ],
   },
   {
@@ -110,16 +119,16 @@ export const docsNavigation: DocsNavItem[] = [
   {
     slug: "cores-e-efeitos",
     title: "Cores e efeitos",
-    summary: "LUTs, arquivos .cube, grão, halation e cópia sem efeitos.",
+    summary: "Coleções de LUTs, arquivos .cube, grão, halation, bloom e efeitos reversíveis.",
     group: "Cores e efeitos",
-    keywords: ["lut", "cube", "grão", "halation"],
+    keywords: ["lut", "cube", "grão", "halation", "bloom", "coleções", "padrão", "visuais komorebi", "reverter", "exportar"],
   },
   {
     slug: "galeria-e-projetos",
     title: "Galeria e projetos",
     summary: "Álbuns, EXIF, avaliação, compartilhamento e exclusão em lote.",
     group: "Organizar",
-    keywords: ["galeria", "álbum", "exif", "gps", "mapa", "selecionar", "lote", "compartilhar", "apagar", "avaliar"],
+    keywords: ["galeria", "álbum", "exif", "gps", "mapa", "selecionar", "lote", "compartilhar", "apagar", "avaliar", "hikari"],
   },
   {
     slug: "profundidade-na-galeria",
@@ -166,6 +175,10 @@ export const docsNavigation: DocsNavItem[] = [
       "diagnósticos",
       "sentry",
       "gestos",
+      "luts",
+      "bloom",
+      "komorebi pro",
+      "restaurar compras",
     ],
   },
   {

@@ -11,8 +11,8 @@ export type Feature = {
   verifiedCommit: string;
 };
 
-export const APP_VERIFIED_COMMIT = "3936ee83605b684bc8aea546995afa1b595bfc32";
-export const APP_VERIFIED_DATE = "16 de outubro de 2026";
+export const APP_VERIFIED_COMMIT = "a3bb299f7708e0bf8097304427b6e763f707f2f5";
+export const APP_VERIFIED_DATE = "11 de dezembro de 2026";
 
 export const featureMatrix: Feature[] = [
   {
@@ -51,15 +51,17 @@ export const featureMatrix: Feature[] = [
   },
   {
     id: "luts-effects",
-    title: "LUTs, grão e halation",
+    title: "LUTs, grão, halation e bloom",
     ios: "supported",
     android: "supported",
     condition:
-      "O processamento depende de uma captura válida e acesso ao armazenamento local.",
+      "18 LUTs em duas coleções que podem ser desativadas e reordenadas, além de LUTs .cube importados. O processamento depende de uma captura válida e acesso ao armazenamento local.",
     sources: [
       "app/utils/lutCatalog.js",
+      "app/utils/lutPreferences.js",
       "app/utils/grainCatalog.js",
       "app/utils/halationCatalog.js",
+      "app/utils/bloomCatalog.js",
     ],
     verifiedCommit: APP_VERIFIED_COMMIT,
   },
@@ -208,6 +210,24 @@ export const featureMatrix: Feature[] = [
     id: "photo-depth", title: "Profundidade na galeria", ios: "validate", android: "unavailable",
     condition: "Experimental em JPEG/HEIC elegíveis, inclusive Live Photos; RAW e fotos com profundidade existente são inelegíveis. Pode editar a original ou criar cópia. Controles de Retrato no Fotos ainda exigem validação mais ampla em aparelho.",
     sources: ["modules/camera-photo-depth/index.ts", "modules/camera-photo-depth/ios/PhotosPortraitCompatibility.swift", "docs/gallery-actions.md"],
+    verifiedCommit: APP_VERIFIED_COMMIT,
+  },
+  {
+    id: "reversible-effects", title: "Efeitos reversíveis no Fotos", ios: "validate", android: "unavailable",
+    condition: "LUT, grão, halation e bloom ficam como edição do Fotos em capturas padrão, stacking e HEIF+ sem par RAW. Live Photo, Retrato e HEIF+ com par RAW gravam os efeitos. Exibição, reversão e iCloud ainda precisam de validação em aparelho.",
+    sources: ["docs/efeitos-nao-destrutivos.md", "modules/camera-photographic-styles/index.ts", "modules/camera-raw-capture/ios/HeifPlusEngine.swift"],
+    verifiedCommit: APP_VERIFIED_COMMIT,
+  },
+  {
+    id: "raw-development", title: "Revelar RAW na galeria", ios: "validate", android: "unavailable",
+    condition: "Fotos com recurso RAW original, inclusive pares JPEG + RAW e HEIC + RAW. Usa os ajustes de Revelação HEIF+ e salva uma cópia HEIC sem alterar a origem.",
+    sources: ["app/components/PhotoEnhancementActions.jsx", "docs/gallery-actions.md"],
+    verifiedCommit: APP_VERIFIED_COMMIT,
+  },
+  {
+    id: "komorebi-pro", title: "Komorebi Pro", ios: "conditional", android: "conditional",
+    condition: "Compra opcional pela App Store ou pelo Google Play, disponível nas versões com compras configuradas. Cada recurso Pro libera 5 fotos ou usos grátis; o suporte de cada recurso continua dependendo do aparelho.",
+    sources: ["app/context/PurchasesContext.js", "app/utils/revenueCat.js", "docs/revenuecat.md"],
     verifiedCommit: APP_VERIFIED_COMMIT,
   },
 ];
